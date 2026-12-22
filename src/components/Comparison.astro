@@ -1,0 +1,57 @@
+---
+const files = [
+  'Matriz_SG-SST_2027.xlsx',
+  'Matriz_SG-SST_2027_FINAL.xlsx',
+  'Matriz_Alturas_y_EMO_v3 (Planta).xlsx',
+  'Matriz_SG-SST_FINAL_NO_BORRAR.xlsx',
+  'Copia de Extintores y SOAT.xlsx',
+];
+
+const changes = [
+  'Un semáforo: rojo si ya venció o faltan 5 días o menos, amarillo de 6 a 30 días, verde el resto.',
+  'Aviso por correo y WhatsApp a los 30, 15 y 5 días, al responsable de SST o Talento Humano y, si quieres, también al trabajador.',
+  'Un PDF con el estado a la fecha de corte, para auditoría, interventoría o visita del Ministerio del Trabajo.',
+  'Sin suite que parametrizar: fechas, alertas y nada más.',
+];
+---
+
+<section id="problema-solucion" class="py-20 md:py-26 bg-paper-deep">
+  <div class="wrap">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-10 items-end mb-14">
+      <div class="md:col-span-7">
+        <h2 class="h-section">El Excel guarda las fechas, pero no te avisa cuando se acercan</h2>
+        <p class="lead mt-5">
+          Si el coordinador de SST está en planta, de viaje o en cierre de nómina, el vencimiento pasa en silencio. Y el día que tu cliente pide soportes para entrar a obra, toca armar carpetas a las carreras.
+        </p>
+      </div>
+
+      <div class="md:col-span-5 md:pl-6">
+        <div class="sheet rotate-[2deg] p-4 max-w-sm md:ml-auto">
+          <p class="text-[0.8rem] font-bold text-ink-soft mb-2">Carpeta compartida de SG-SST</p>
+          <ul class="text-[0.85rem] leading-snug">
+            {files.map((f, i) => (
+              <li class={`py-1.5 border-b border-rule last:border-0 truncate ${i === 3 ? 'text-bad font-bold' : 'text-ink-soft'}`}>
+                {f}
+              </li>
+            ))}
+          </ul>
+          <p class="note text-[1.3rem] mt-3 -rotate-2">¿cuál es el actualizado?</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-16">
+      <div class="md:col-span-5">
+        <p class="text-[1.08rem] leading-relaxed">
+          Un examen médico vencido, o un reentrenamiento de alturas sin renovar (Res. 4272), puede frenar el ingreso de tu cuadrilla a la planta del cliente o terminar en una sanción. Lo normal es enterarse el día que alguien lo pide.
+        </p>
+      </div>
+
+      <ul class="md:col-span-7 divide-y divide-rule border-y border-rule">
+        {changes.map((c) => (
+          <li class="py-4 text-[1.04rem]">{c}</li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>

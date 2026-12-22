@@ -1,0 +1,47 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import { SITE } from '../config/site';
+---
+
+<Layout
+  title="Términos de Servicio | NormaAlDia"
+  description="Alcance y condiciones de uso de NormaAlDia para el control de vencimientos SG-SST y PESV."
+  path="/terminos"
+>
+  <Navbar />
+  <main class="py-16 md:py-22">
+    <div class="wrap max-w-3xl">
+      <p class="text-[0.82rem] font-bold uppercase tracking-wider text-stamp">Condiciones de uso</p>
+      <h1 class="h-section mt-2">Términos de Servicio</h1>
+      <p class="mt-2 text-[0.9rem] text-ink-soft">Última actualización: diciembre de 2026</p>
+
+      <div class="mt-8 space-y-6 text-[1rem] text-ink-soft leading-relaxed">
+        <section>
+          <h2 class="font-serif font-bold text-[1.4rem] text-ink mb-2">1. Alcance de la herramienta</h2>
+          <p>
+            {SITE.name} es una plataforma tecnológica de organización y envío de alertas preventivas sobre fechas de vencimiento de documentos SG-SST y PESV ingresados por la empresa usuaria.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="font-serif font-bold text-[1.4rem] text-ink mb-2">2. Responsabilidad legal y normativa</h2>
+          <p>
+            {SITE.name} no presta servicios de consultoría jurídica ni sustituye la licencia, diseño o firma de un profesional en Seguridad y Salud en el Trabajo (Decreto 1072 de 2015 / Resolución 0312 de 2019). La veracidad de las fechas registradas y la renovación oportuna de certificados corresponden a la empresa usuaria.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="font-serif font-bold text-[1.4rem] text-ink mb-2">3. Prueba gratuita y cancelación</h2>
+          <p>
+            La prueba inicial de {SITE.trialDays} días no requiere tarjeta de crédito ni genera cobros automáticos. Los planes pagos no tienen cláusula de permanencia y pueden cancelarse antes del siguiente periodo escribiendo a <a href={`mailto:${SITE.email}`} class="link-ink">{SITE.email}</a> o por WhatsApp.
+          </p>
+        </section>
+      </div>
+
+      <p class="mt-10"><a href="/" class="link-ink">← Volver al inicio</a></p>
+    </div>
+  </main>
+  <Footer />
+</Layout>

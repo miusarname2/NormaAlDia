@@ -1,0 +1,56 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import { SITE } from '../config/site';
+---
+
+<Layout
+  title="Política de Privacidad | NormaAlDia"
+  description="Tratamiento de datos personales de NormaAlDia conforme a la Ley 1581 de 2012 en Colombia."
+  path="/privacidad"
+>
+  <Navbar />
+  <main class="py-16 md:py-22">
+    <div class="wrap max-w-3xl">
+      <p class="text-[0.82rem] font-bold uppercase tracking-wider text-stamp">
+        Protección de datos · Ley 1581 de 2012
+      </p>
+      <h1 class="h-section mt-2">Política de Privacidad</h1>
+      <p class="mt-2 text-[0.9rem] text-ink-soft">Última actualización: diciembre de 2026</p>
+
+      <div class="mt-8 space-y-6 text-[1rem] text-ink-soft leading-relaxed">
+        <section>
+          <h2 class="font-serif font-bold text-[1.4rem] text-ink mb-2">1. Responsable del tratamiento</h2>
+          <p>
+            {SITE.name} (operado bajo {SITE.owner}, {SITE.city}) es responsable de los datos suministrados a través de este sitio web. Para cualquier solicitud escribe a <a href={`mailto:${SITE.email}`} class="link-ink">{SITE.email}</a>.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="font-serif font-bold text-[1.4rem] text-ink mb-2">2. Finalidad de los datos</h2>
+          <p>
+            Los datos de contacto empresarial y los vencimientos documentales cargados durante la prueba o suscripción se utilizan exclusivamente para operar el tablero semáforo, enviar las alertas preventivas programadas, generar reportes internos y prestar soporte técnico.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="font-serif font-bold text-[1.4rem] text-ink mb-2">3. Confidencialidad y portabilidad</h2>
+          <p>
+            La información de tus trabajadores, vehículos o equipos pertenece únicamente a tu empresa. No vendemos ni compartimos tus registros con terceros y puedes solicitar la exportación o eliminación definitiva de tus datos en cualquier momento.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="font-serif font-bold text-[1.4rem] text-ink mb-2">4. Derechos del titular (Habeas Data)</h2>
+          <p>
+            Conforme a la Ley 1581 de 2012 y el Decreto 1377 de 2013, puedes conocer, actualizar, rectificar o suprimir tus datos escribiendo a <a href={`mailto:${SITE.email}`} class="link-ink">{SITE.email}</a>.
+          </p>
+        </section>
+      </div>
+
+      <p class="mt-10"><a href="/" class="link-ink">← Volver al inicio</a></p>
+    </div>
+  </main>
+  <Footer />
+</Layout>

@@ -1,0 +1,55 @@
+---
+const sectors = [
+  {
+    name: 'Metalmecánica y estructuras',
+    items: 'Exámenes médicos (ruido y humos), trabajo en alturas, soldadura, EPP y recarga de extintores.',
+  },
+  {
+    name: 'Transporte de carga y logística',
+    items: 'Control PESV: licencias de conducción, SOAT, revisión tecnomecánica (RTM) y exámenes de conductores.',
+  },
+  {
+    name: 'Alturas, fachadas y mantenimiento',
+    items: 'Reentrenamiento anual de alturas (Res. 4272), espacios confinados, arneses y ARL riesgo 5.',
+  },
+  {
+    name: 'Manufactura, calzado y plásticos',
+    items: 'Exámenes periódicos de planta, riesgo químico/ergonómico, capacitaciones SG-SST y extintores.',
+  },
+  {
+    name: 'Eléctrico, refrigeración y maquinaria',
+    items: 'Certificaciones de operadores, riesgo eléctrico, técnicos en campo y pólizas vigentes.',
+  },
+  {
+    name: 'Agroindustria y obra civil',
+    items: 'Exámenes de ingreso y periódicos, manipuladores de alimentos, contratistas y dotación.',
+  },
+];
+---
+
+<section id="sectores" class="py-20 md:py-24">
+  <div class="wrap grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+    <div class="lg:col-span-5">
+      <h2 class="h-section">Para empresas donde un papel vencido frena el trabajo</h2>
+      <p class="lead mt-5">
+        Con entre 10 y 100 trabajadores en planta, carretera u obra, un solo certificado vencido puede bloquear el ingreso de tu cuadrilla o costarte una sanción.
+      </p>
+      <p class="mt-6">
+        <a href="/demo" class="link-ink">Explorar el semáforo de ejemplo →</a>
+      </p>
+    </div>
+
+    <div class="lg:col-span-7 border-t-2 border-ink">
+      {sectors.map((s) => (
+        <div class="py-5 border-b border-rule grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6 items-baseline">
+          <h3 class="sm:col-span-5 font-serif font-bold text-[1.28rem] leading-snug text-ink">
+            {s.name}
+          </h3>
+          <p class="sm:col-span-7 text-[0.96rem] text-ink-soft">
+            {s.items}
+          </p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

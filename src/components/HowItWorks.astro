@@ -1,0 +1,39 @@
+---
+const steps = [
+  {
+    dot: 'dot-bad',
+    title: 'Me pasas tu Excel',
+    body: 'Lo subes en CSV o Excel. Durante la prueba cargo yo tus primeros 10 trabajadores y equipos para que no pierdas tiempo.',
+  },
+  {
+    dot: 'dot-warn',
+    title: 'Se enciende el semáforo',
+    body: 'Cada examen médico, curso de alturas, SOAT, tecnomecánica o extintor queda en rojo (vencido o a 5 días o menos), amarillo (de 6 a 30 días) o verde.',
+  },
+  {
+    dot: 'dot-ok',
+    title: 'Llegan los avisos',
+    body: 'Te aviso a los 30, 15 y 5 días por correo y WhatsApp. Si hay auditoría o tu cliente pide soportes, sacas el reporte en PDF.',
+  },
+];
+---
+
+<section id="como-funciona" class="py-20 md:py-26">
+  <div class="wrap grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16">
+    <div class="lg:col-span-4">
+      <h2 class="h-section lg:sticky lg:top-24">Cómo funciona</h2>
+    </div>
+
+    <ol class="lg:col-span-8 divide-y divide-rule border-y border-rule">
+      {steps.map((s) => (
+        <li class="py-6 flex gap-4">
+          <span class={`dot ${s.dot} mt-[0.55rem] shrink-0`} aria-hidden="true"></span>
+          <div>
+            <h3 class="font-serif font-bold text-[1.4rem] leading-tight">{s.title}</h3>
+            <p class="mt-1.5 text-ink-soft max-w-xl">{s.body}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

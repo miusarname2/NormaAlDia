@@ -1,0 +1,120 @@
+---
+import '../styles/global.css';
+import '@fontsource-variable/alegreya';
+import '@fontsource-variable/alegreya/wght-italic.css';
+import '@fontsource-variable/karla';
+import '@fontsource/caveat/600.css';
+import { SITE } from '../config/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  path?: string;
+}
+
+const {
+  title = 'NormaAlDia: control de vencimientos SG-SST y PESV en Colombia',
+  description = 'Semáforo ligero para exámenes médicos ocupacionales (EMO), cursos de alturas (Res. 4272), PESV y extintores con alertas por WhatsApp y correo 30, 15 y 5 días antes.',
+  path = '/',
+} = Astro.props;
+
+const canonicalUrl = new URL(path, SITE.siteUrl).toString();
+const ogImageUrl = new URL('/og-image.png', SITE.siteUrl).toString();
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': `${SITE.siteUrl}/#organization`,
+      name: SITE.name,
+      url: SITE.siteUrl,
+      logo: `${SITE.siteUrl}/brand/normaaldia-isotipo.svg`,
+      email: SITE.email,
+      description:
+        'Herramienta web ligera para controlar vencimientos de SG-SST, exámenes médicos ocupacionales, cursos de alturas, PESV y extintores en pymes de Colombia.',
+      areaServed: {
+        '@type': 'Country',
+        name: 'Colombia',
+      },
+    },
+    {
+      '@type': 'SoftwareApplication',
+      '@id': `${SITE.siteUrl}/#software`,
+      name: SITE.name,
+      applicationCategory: 'BusinessApplication',
+      operatingSystem: 'Web, WhatsApp, Email',
+      url: SITE.siteUrl,
+      offers: {
+        '@type': 'AggregateOffer',
+        priceCurrency: 'COP',
+        lowPrice: '79000',
+        highPrice: '229000',
+        offerCount: '3',
+      },
+      featureList: [
+        'Tablero semáforo de vencimientos SG-SST (Verde, Amarillo y Rojo)',
+        'Alertas preventivas a 30, 15 y 5 días por WhatsApp y correo',
+        'Control de exámenes médicos ocupacionales (EMO) y cursos de alturas (Res. 4272)',
+        'Control de flota y PESV (SOAT, RTM y licencias de conducción) y extintores',
+        'Exportación de reporte en PDF listo para auditoría o inspección del Mintrabajo',
+      ],
+    },
+    {
+      '@type': 'WebPage',
+      '@id': `${canonicalUrl}#webpage`,
+      url: canonicalUrl,
+      name: title,
+      description,
+      inLanguage: 'es-CO',
+      isPartOf: {
+        '@id': `${SITE.siteUrl}/#organization`,
+      },
+    },
+  ],
+};
+---
+
+<!doctype html>
+<html lang="es-CO">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+    <meta
+      name="keywords"
+      content="SG-SST Colombia, control vencimientos SST, exámenes médicos ocupacionales EMO, curso de alturas Resolución 4272, PESV Colombia, Resolución 0312, Decreto 1072, alertas WhatsApp SST, NormaAlDia"
+    />
+    <meta name="author" content={SITE.name} />
+    <meta name="theme-color" content="#0F2036" />
+
+    <meta property="og:locale" content="es_CO" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="NormaAlDia: semáforo de vencimientos SG-SST y PESV en Colombia" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="help" href="/llms.txt" type="text/plain" title="Especificación NormaAlDia" />
+
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+  </head>
+  <body class="min-h-screen">
+    <slot />
+  </body>
+</html>

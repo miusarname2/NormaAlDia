@@ -1,0 +1,283 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import { SITE } from '../config/site';
+
+// Datos de ejemplo (corte 19 ene 2027): 2 rojos, 3 amarillos, 7 verdes
+const records = [
+  { id: 1, asset: 'Marcela Soto', role: 'Operadora montacargas', type: 'Trabajador', category: 'EMO', doc: 'Examen médico periódico (EMO)', days: -3, due: '16 Ene 2027', status: 'bad' },
+  { id: 2, asset: 'Carlos Rodríguez', role: 'Técnico soldador · Alturas', type: 'Trabajador', category: 'Alturas', doc: 'Reentrenamiento alturas (Res. 4272)', days: 5, due: '24 Ene 2027', status: 'bad' },
+  { id: 3, asset: 'Andrés Villamil', role: 'Conductor carga pesada', type: 'Trabajador', category: 'PESV', doc: 'Licencia conducción categoría C2', days: 14, due: '02 Feb 2027', status: 'warn' },
+  { id: 4, asset: 'Camión FVR · Placa WLT-412', role: 'Flota despachos Santander', type: 'Vehículo', category: 'PESV', doc: 'SOAT + Revisión Tecnomecánica (RTM)', days: 19, due: '07 Feb 2027', status: 'warn' },
+  { id: 5, asset: 'Extintor CO2 #03 · Taller', role: 'Zona soldadura planta', type: 'Equipo', category: 'Equipos', doc: 'Recarga anual y prueba hidrostática', days: 26, due: '14 Feb 2027', status: 'warn' },
+  { id: 6, asset: 'Jhonatan Mejía', role: 'Auxiliar de montaje', type: 'Trabajador', category: 'Alturas', doc: 'Curso avanzado trabajo en alturas', days: 68, due: '28 Mar 2027', status: 'ok' },
+  { id: 7, asset: 'Paola Quintero', role: 'Coordinadora de planta', type: 'Trabajador', category: 'EMO', doc: 'Examen médico ocupacional anual', days: 112, due: '11 May 2027', status: 'ok' },
+  { id: 8, asset: 'Diego Ortiz', role: 'Técnico eléctrico MT', type: 'Trabajador', category: 'EMO', doc: 'Audiometría y optometría ocupacional', days: 145, due: '13 Jun 2027', status: 'ok' },
+  { id: 9, asset: 'Camioneta NHR · Placa JKR-809', role: 'Cuadrilla mantenimiento', type: 'Vehículo', category: 'PESV', doc: 'Póliza todo riesgo y SOAT', days: 174, due: '12 Jul 2027', status: 'ok' },
+  { id: 10, asset: 'Batería Extintores Bodega (x5)', role: 'Bodega principal Girón', type: 'Equipo', category: 'Equipos', doc: 'Recarga anual multipropósito ABC', days: 205, due: '12 Ago 2027', status: 'ok' },
+  { id: 11, asset: 'Brigada de Emergencias', role: 'Planta completa (12 pers.)', type: 'Equipo', category: 'Equipos', doc: 'Capacitación anual SG-SST / primeros auxilios', days: 240, due: '16 Sep 2027', status: 'ok' },
+  { id: 12, asset: 'Luisa Fernanda Rincón', role: 'Supervisora HSEQ', type: 'Trabajador', category: 'Alturas', doc: 'Curso coordinador trabajo en alturas', days: 295, due: '10 Nov 2027', status: 'ok' },
+];
+---
+
+<Layout
+  title="Semáforo de ejemplo | NormaAlDia"
+  description="Explora sin registro el semáforo de vencimientos SG-SST y PESV de NormaAlDia con datos de ejemplo de una pyme colombiana."
+  path="/demo"
+>
+  <Navbar />
+
+  <main class="py-10 md:py-14">
+    <div class="wrap">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+        <div>
+          <p class="text-[0.82rem] font-bold uppercase tracking-wider text-stamp">
+            Demo interactiva sin registro · Datos de ejemplo
+          </p>
+          <h1 class="font-serif font-extrabold text-[clamp(1.9rem,3.6vw,2.7rem)] leading-tight mt-1">
+            Metalmecánica Santander S.A.S.
+          </h1>
+          <p class="text-ink-soft mt-1">
+            Así vería tu responsable de SST o Talento Humano los vencimientos de personal, flota PESV y equipos en una sola pantalla.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-3 no-print">
+          <button type="button" id="demo-print-btn" class="btn btn-ghost !py-2.5 !px-4 !text-[0.94rem]">
+            Exportar reporte PDF
+          </button>
+          <a href="/#cta-final" class="btn btn-primary !py-2.5 !px-4 !text-[0.94rem]">
+            Activar {SITE.trialDays} días con mis datos
+          </a>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+        <div class="sheet p-4 border-l-4 border-ink">
+          <p class="text-[0.82rem] text-ink-soft font-semibold">Total monitoreados</p>
+          <p class="font-serif font-extrabold text-[2rem] leading-tight text-ink">12</p>
+        </div>
+        <div class="sheet p-4 border-l-4 border-bad">
+          <p class="text-[0.82rem] text-bad font-bold">Rojo · Crítico (≤ 5 días)</p>
+          <p class="font-serif font-extrabold text-[2rem] leading-tight text-bad">2</p>
+        </div>
+        <div class="sheet p-4 border-l-4 border-warn">
+          <p class="text-[0.82rem] text-warn font-bold">Amarillo · En 30 días</p>
+          <p class="font-serif font-extrabold text-[2rem] leading-tight text-warn">3</p>
+        </div>
+        <div class="sheet p-4 border-l-4 border-ok">
+          <p class="text-[0.82rem] text-ok font-bold">Verde · Al día</p>
+          <p class="font-serif font-extrabold text-[2rem] leading-tight text-ok">7</p>
+        </div>
+      </div>
+
+      <div class="sheet p-4 sm:p-5 mb-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4 no-print">
+        <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filtrar por estado">
+          <button type="button" data-status-filter="all" class="px-3.5 py-1.5 rounded-md text-[0.88rem] font-bold bg-ink text-sheet cursor-pointer">
+            Todos (12)
+          </button>
+          <button type="button" data-status-filter="bad" class="px-3.5 py-1.5 rounded-md text-[0.88rem] font-bold bg-paper text-bad border border-bad/40 hover:bg-bad/10 cursor-pointer">
+            ● Críticos (2)
+          </button>
+          <button type="button" data-status-filter="warn" class="px-3.5 py-1.5 rounded-md text-[0.88rem] font-bold bg-paper text-warn border border-warn/40 hover:bg-warn/10 cursor-pointer">
+            ● Por vencer (3)
+          </button>
+          <button type="button" data-status-filter="ok" class="px-3.5 py-1.5 rounded-md text-[0.88rem] font-bold bg-paper text-ok border border-ok/40 hover:bg-ok/10 cursor-pointer">
+            ● Al día (7)
+          </button>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-3">
+          <select id="demo-cat-filter" class="px-3 py-1.5 rounded-md border border-rule bg-paper text-[0.9rem] font-semibold text-ink">
+            <option value="all">Todas las categorías</option>
+            <option value="EMO">Exámenes médicos (EMO)</option>
+            <option value="Alturas">Trabajo en alturas</option>
+            <option value="PESV">Flota y PESV</option>
+            <option value="Equipos">Extintores y capacitaciones</option>
+          </select>
+
+          <input
+            type="search"
+            id="demo-search"
+            placeholder="Buscar trabajador, placa o documento..."
+            class="px-3.5 py-1.5 rounded-md border border-rule bg-paper text-[0.9rem] text-ink w-full sm:w-64"
+          />
+        </div>
+      </div>
+
+      <div id="wa-preview-banner" class="hidden mb-6 p-5 rounded-lg bg-[#d9fdd3] border-2 border-ink shadow-md no-print">
+        <div class="flex items-start justify-between gap-4">
+          <div>
+            <p class="text-[0.8rem] font-bold uppercase tracking-wider text-[#0b7a6b]">
+              Vista previa de alerta automática por WhatsApp
+            </p>
+            <p id="wa-preview-text" class="mt-2 text-[0.98rem] text-[#111b21] leading-relaxed"></p>
+          </div>
+          <button type="button" id="wa-preview-close" class="text-sm font-bold underline text-ink shrink-0 cursor-pointer">
+            Cerrar
+          </button>
+        </div>
+      </div>
+
+      <div class="sheet overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-[0.93rem]">
+            <thead>
+              <tr class="bg-forest text-sheet">
+                <th class="py-3.5 px-4 font-bold">Estado</th>
+                <th class="py-3.5 px-4 font-bold">Trabajador / Activo</th>
+                <th class="py-3.5 px-4 font-bold">Categoría</th>
+                <th class="py-3.5 px-4 font-bold">Documento / Requisito</th>
+                <th class="py-3.5 px-4 font-bold">Vencimiento</th>
+                <th class="py-3.5 px-4 font-bold text-right no-print">Alerta</th>
+              </tr>
+            </thead>
+            <tbody id="demo-tbody" class="divide-y divide-rule">
+              {records.map((r) => (
+                <tr
+                  data-row-status={r.status}
+                  data-row-cat={r.category}
+                  data-row-text={`${r.asset} ${r.role} ${r.doc} ${r.category}`.toLowerCase()}
+                  class="hover:bg-paper/60 transition-colors"
+                >
+                  <td class="py-3.5 px-4 whitespace-nowrap">
+                    {r.status === 'bad' && (
+                      <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#fde8e6] text-bad font-bold text-[0.82rem]">
+                        <span class="dot dot-bad"></span>
+                        {r.days < 0 ? `Vencido (${Math.abs(r.days)} d)` : `Vence en ${r.days} d`}
+                      </span>
+                    )}
+                    {r.status === 'warn' && (
+                      <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#fef3d6] text-warn font-bold text-[0.82rem]">
+                        <span class="dot dot-warn"></span>
+                        Vence en {r.days} d
+                      </span>
+                    )}
+                    {r.status === 'ok' && (
+                      <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#e3f3e8] text-ok font-bold text-[0.82rem]">
+                        <span class="dot dot-ok"></span>
+                        Al día ({r.days} d)
+                      </span>
+                    )}
+                  </td>
+                  <td class="py-3.5 px-4">
+                    <div class="font-bold text-ink">{r.asset}</div>
+                    <div class="text-[0.82rem] text-ink-soft">{r.role}</div>
+                  </td>
+                  <td class="py-3.5 px-4 whitespace-nowrap">
+                    <span class="px-2 py-0.5 rounded bg-paper-deep text-ink text-[0.82rem] font-semibold">
+                      {r.category}
+                    </span>
+                  </td>
+                  <td class="py-3.5 px-4 text-ink">{r.doc}</td>
+                  <td class="py-3.5 px-4 whitespace-nowrap font-semibold text-ink">{r.due}</td>
+                  <td class="py-3.5 px-4 text-right whitespace-nowrap no-print">
+                    <button
+                      type="button"
+                      data-sim-wa
+                      data-asset={r.asset}
+                      data-doc={r.doc}
+                      data-due={r.due}
+                      data-days={String(r.days)}
+                      class="text-[0.84rem] font-bold text-stamp underline underline-offset-4 hover:text-stamp-deep cursor-pointer"
+                    >
+                      Simular aviso
+                    </button>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p id="demo-empty" class="hidden py-10 text-center text-ink-soft">
+          No hay registros que coincidan con ese filtro.
+        </p>
+      </div>
+
+      <div class="mt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-[0.88rem] text-ink-soft">
+        <p>
+          Reglas del semáforo: <strong class="text-bad">Rojo</strong> (vencido o ≤ 5 días) ·{' '}
+          <strong class="text-warn">Amarillo</strong> (6 a 30 días) ·{' '}
+          <strong class="text-ok">Verde</strong> (más de 30 días).
+        </p>
+        <a href="/#cta-final" class="link-ink no-print">
+          ¿Quieres este semáforo cargado con tu Excel gratis por {SITE.trialDays} días? →
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <Footer />
+</Layout>
+
+<script>
+  const statusBtns = document.querySelectorAll<HTMLButtonElement>('[data-status-filter]');
+  const catSelect = document.getElementById('demo-cat-filter') as HTMLSelectElement | null;
+  const searchInput = document.getElementById('demo-search') as HTMLInputElement | null;
+  const rows = document.querySelectorAll<HTMLTableRowElement>('#demo-tbody tr');
+  const emptyMsg = document.getElementById('demo-empty');
+  const printBtn = document.getElementById('demo-print-btn');
+
+  const waBanner = document.getElementById('wa-preview-banner');
+  const waText = document.getElementById('wa-preview-text');
+  const waClose = document.getElementById('wa-preview-close');
+
+  let activeStatus = 'all';
+
+  function applyFilters() {
+    const cat = catSelect?.value || 'all';
+    const q = (searchInput?.value || '').trim().toLowerCase();
+    let visible = 0;
+
+    rows.forEach((tr) => {
+      const okStatus = activeStatus === 'all' || tr.dataset.rowStatus === activeStatus;
+      const okCat = cat === 'all' || tr.dataset.rowCat === cat;
+      const okText = !q || (tr.dataset.rowText || '').includes(q);
+      const show = okStatus && okCat && okText;
+      tr.classList.toggle('hidden', !show);
+      if (show) visible++;
+    });
+
+    emptyMsg?.classList.toggle('hidden', visible > 0);
+  }
+
+  statusBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeStatus = btn.dataset.statusFilter || 'all';
+      statusBtns.forEach((b) => {
+        const active = b.dataset.statusFilter === activeStatus;
+        b.classList.toggle('ring-2', active);
+        b.classList.toggle('ring-stamp', active);
+      });
+      applyFilters();
+    });
+  });
+
+  catSelect?.addEventListener('change', applyFilters);
+  searchInput?.addEventListener('input', applyFilters);
+  printBtn?.addEventListener('click', () => window.print());
+
+  document.querySelectorAll<HTMLButtonElement>('[data-sim-wa]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const asset = btn.dataset.asset || '';
+      const doc = btn.dataset.doc || '';
+      const due = btn.dataset.due || '';
+      const days = Number(btn.dataset.days || '0');
+      const urgency =
+        days < 0
+          ? `VENCIDO hace ${Math.abs(days)} días (${due})`
+          : days <= 5
+            ? `URGENTE: vence en ${days} días (${due})`
+            : `Aviso preventivo: vence en ${days} días (${due})`;
+
+      if (waText && waBanner) {
+        waText.innerHTML = `<strong>NormaAlDia · Alerta SG-SST:</strong> ${urgency}. <strong>${asset}</strong>, ${doc}. Recuerda gestionar la renovación y actualizar la nueva fecha en el semáforo.`;
+        waBanner.classList.remove('hidden');
+        waBanner.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    });
+  });
+
+  waClose?.addEventListener('click', () => waBanner?.classList.add('hidden'));
+</script>

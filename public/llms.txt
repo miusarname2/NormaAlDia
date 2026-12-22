@@ -1,0 +1,21 @@
+# NormaAlDia
+
+> Semáforo web ligero para controlar vencimientos de SG-SST y PESV en pymes operativas de Colombia. Reemplaza las hojas de Excel con avisos por WhatsApp y correo 30, 15 y 5 días antes de cada vencimiento.
+
+## Qué controla NormaAlDia
+- Exámenes médicos ocupacionales (EMO de ingreso, periódicos y de retiro).
+- Cursos y reentrenamientos de trabajo en alturas (Resolución 4272 de 2021) y espacios confinados.
+- Vencimientos de flota y PESV (licencias de conducción, SOAT y revisión tecnomecánica / RTM).
+- Recarga de extintores, capacitaciones obligatorias del SG-SST (Decreto 1072 / Resolución 0312) y pólizas.
+
+## Planes en Colombia (COP)
+- Prueba piloto: 15 días gratis sin tarjeta de crédito (cargo tus primeros 10 trabajadores por ti).
+- Micro (hasta 15 trabajadores): $79.000 COP/mes ($790.000/año).
+- Pyme (hasta 40 trabajadores): $139.000 COP/mes ($1.390.000/año). Cupo Fundador de lanzamiento: $89.000 COP/mes congelado por 6 meses para las primeras 5 empresas.
+- Operación (hasta 100 trabajadores): $229.000 COP/mes ($2.290.000/año).
+
+## Enlaces
+- Sitio web: https://normaaldia.omag.cloud/
+- Semáforo interactivo sin registro: https://normaaldia.omag.cloud/demo
+- Correo: oscar@normaaldia.omag.cloud
+- Ficha extendida: https://normaaldia.omag.cloud/llms-full.txt

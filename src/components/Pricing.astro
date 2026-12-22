@@ -1,0 +1,200 @@
+---
+import { SITE } from '../config/site';
+
+const plans = [
+  {
+    name: 'Micro',
+    limit: 'Hasta 15 trabajadores',
+    monthly: '$79.000',
+    annual: '$790.000',
+    annualEquiv: '~$65.833 / mes',
+    desc: 'Ideal para talleres, contratistas pequeños y cuadrillas operativas que hoy usan Excel.',
+    featured: false,
+    features: [
+      'Tablero semáforo web (verde, amarillo y rojo)',
+      'Alertas por correo y WhatsApp a 30, 15 y 5 días',
+      'Control de EMO, cursos de alturas y extintores',
+      'Importación inicial asistida desde tu Excel',
+    ],
+  },
+  {
+    name: 'Pyme',
+    limit: 'Hasta 40 trabajadores',
+    monthly: '$139.000',
+    annual: '$1.390.000',
+    annualEquiv: '~$115.833 / mes',
+    desc: 'Para empresas con planta, obra o vehículos.',
+    featured: true,
+    features: [
+      'Todo lo incluido en el plan Micro',
+      'Alertas al responsable y aviso opcional al trabajador',
+      'Control de flota y PESV (SOAT, RTM y licencias)',
+      'Reporte imprimible en PDF listo para auditoría',
+      'Soporte directo por WhatsApp',
+    ],
+  },
+  {
+    name: 'Operación',
+    limit: 'Hasta 100 trabajadores',
+    monthly: '$229.000',
+    annual: '$2.290.000',
+    annualEquiv: '~$190.833 / mes',
+    desc: 'Para empresas con varias sedes, turnos rotativos o control de contratistas.',
+    featured: false,
+    features: [
+      'Todo lo incluido en el plan Pyme',
+      'Múltiples sedes o áreas y varios responsables',
+      'Control de documentos de contratistas externos',
+      'Acompañamiento prioritario en la carga inicial',
+    ],
+  },
+];
+---
+
+<section id="precios" class="py-20 md:py-26 bg-paper-deep border-y border-rule">
+  <div class="wrap">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+      <div class="max-w-2xl">
+        <h2 class="h-section">Precios</h2>
+        <p class="lead mt-4">
+          {SITE.trialDays} días gratis, sin tarjeta y sin permanencia. Precios en pesos colombianos, y tus datos los exportas cuando quieras.
+        </p>
+      </div>
+
+      <div class="inline-flex items-center p-1 bg-sheet border-2 border-ink rounded-[10px_7px_11px_6px] self-start">
+        <button
+          type="button"
+          id="na-bill-monthly"
+          aria-pressed="true"
+          class="px-4 py-1.5 rounded-[7px] text-[0.9rem] font-bold bg-stamp text-sheet cursor-pointer transition-colors"
+        >
+          Mensual
+        </button>
+        <button
+          type="button"
+          id="na-bill-annual"
+          aria-pressed="false"
+          class="px-4 py-1.5 rounded-[7px] text-[0.9rem] font-bold text-ink-soft hover:text-ink cursor-pointer transition-colors"
+        >
+          Anual <span class="text-[0.8rem] font-normal ml-1">(2 meses gratis)</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="sheet p-5 sm:p-6 mb-10 border-l-[5px] border-stamp flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div>
+        <p class="text-[0.8rem] font-bold uppercase tracking-wider text-stamp">
+          Cupo fundador · {SITE.founderSlots} empresas
+        </p>
+        <p class="font-serif font-bold text-[1.45rem] leading-snug text-ink mt-1">
+          Plan Pyme congelado a {SITE.founderPrice} COP/mes durante 6 meses
+        </p>
+        <p class="text-[0.95rem] text-ink-soft mt-1">
+          Aplica después de los {SITE.trialDays} días gratis, para las primeras {SITE.founderSlots} empresas que lo activen en enero. A cambio te pido comentarios para seguir mejorándolo.
+        </p>
+      </div>
+      <a href="#cta-final" class="btn btn-primary shrink-0">
+        Reservar cupo fundador
+      </a>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-7 items-stretch">
+      {plans.map((plan) => (
+        <article
+          class={`sheet p-6 sm:p-7 flex flex-col justify-between ${
+            plan.featured ? 'border-2 border-stamp' : 'border border-rule'
+          }`}
+        >
+          <div>
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <h3 class="font-serif font-extrabold text-[1.6rem] leading-tight text-ink">{plan.name}</h3>
+                <p class="text-[0.88rem] font-bold text-stamp mt-0.5">{plan.limit}</p>
+              </div>
+              {plan.featured && (
+                <span class="px-2.5 py-0.5 rounded bg-manila text-ink text-[0.76rem] font-bold uppercase tracking-wider">
+                  Recomendado
+                </span>
+              )}
+            </div>
+
+            <p class="mt-3 text-[0.95rem] text-ink-soft min-h-[3rem]">{plan.desc}</p>
+
+            <div class="mt-5 pb-5 border-b border-rule">
+              <div class="flex items-baseline gap-1.5">
+                <span
+                  class="font-serif font-extrabold text-[2.2rem] leading-none text-ink"
+                  data-na-monthly={plan.monthly}
+                  data-na-annual={plan.annual}
+                >
+                  {plan.monthly}
+                </span>
+                <span class="text-[0.9rem] text-ink-soft" data-na-unit>
+                  COP / mes
+                </span>
+              </div>
+              <p class="mt-1.5 text-[0.84rem] font-bold text-ok h-5" data-na-note={plan.annualEquiv}>
+                Incluye {SITE.trialDays} días de prueba
+              </p>
+            </div>
+
+            <ul class="mt-5 space-y-2.5 text-[0.96rem] text-ink">
+              {plan.features.map((feat) => (
+                <li class="flex items-start gap-2.5">
+                  <span class="text-ok font-bold mt-0.5">✓</span>
+                  <span>{feat}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div class="mt-8 pt-4">
+            <a href="#cta-final" class={`btn w-full ${plan.featured ? 'btn-primary' : 'btn-ghost'}`}>
+              Probar {SITE.trialDays} días gratis
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <p class="mt-8 text-[0.92rem] text-ink-soft text-center">
+      Se paga por transferencia (Bancolombia, Nequi o llave Bre-B) o con link de pago Wompi (PSE o tarjeta). Te entrego cuenta de cobro con RUT actualizado para el documento soporte ante la DIAN.
+    </p>
+  </div>
+</section>
+
+<script>
+  const btnM = document.getElementById('na-bill-monthly');
+  const btnA = document.getElementById('na-bill-annual');
+  const prices = document.querySelectorAll<HTMLElement>('[data-na-monthly]');
+  const units = document.querySelectorAll<HTMLElement>('[data-na-unit]');
+  const notes = document.querySelectorAll<HTMLElement>('[data-na-note]');
+
+  function setAnnual(isAnnual: boolean) {
+    if (!btnM || !btnA) return;
+    btnM.setAttribute('aria-pressed', String(!isAnnual));
+    btnA.setAttribute('aria-pressed', String(isAnnual));
+
+    btnM.className = !isAnnual
+      ? 'px-4 py-1.5 rounded-[7px] text-[0.9rem] font-bold bg-stamp text-sheet cursor-pointer transition-colors'
+      : 'px-4 py-1.5 rounded-[7px] text-[0.9rem] font-bold text-ink-soft hover:text-ink cursor-pointer transition-colors';
+    btnA.className = isAnnual
+      ? 'px-4 py-1.5 rounded-[7px] text-[0.9rem] font-bold bg-stamp text-sheet cursor-pointer transition-colors'
+      : 'px-4 py-1.5 rounded-[7px] text-[0.9rem] font-bold text-ink-soft hover:text-ink cursor-pointer transition-colors';
+
+    prices.forEach((el) => {
+      el.textContent = isAnnual ? el.dataset.naAnnual || '' : el.dataset.naMonthly || '';
+    });
+    units.forEach((el) => {
+      el.textContent = isAnnual ? 'COP / año (paga 10, lleva 12)' : 'COP / mes';
+    });
+    notes.forEach((el) => {
+      el.textContent = isAnnual
+        ? `Equivale a ${el.dataset.naNote} · ahorras 16,7%`
+        : 'Incluye 15 días de prueba gratis';
+    });
+  }
+
+  btnM?.addEventListener('click', () => setAnnual(false));
+  btnA?.addEventListener('click', () => setAnnual(true));
+</script>

@@ -1,0 +1,45 @@
+---
+interface Props {
+  variant?: 'light' | 'dark' | 'mark';
+  size?: 'sm' | 'md';
+}
+
+const { variant = 'light', size = 'md' } = Astro.props;
+const dim = size === 'sm' ? 30 : 34;
+const isDark = variant === 'dark';
+---
+
+<span class="inline-flex items-center gap-2.5 select-none">
+  <svg width={dim} height={dim} viewBox="0 0 48 48" fill="none" aria-hidden="true" class="shrink-0">
+    <rect width="48" height="48" rx="10" fill={isDark ? '#FBFDFF' : '#0F2036'} />
+    <circle cx="13.5" cy="15.5" r="2.7" fill={isDark ? '#B83A2B' : '#C84B3C'} />
+    <circle cx="13.5" cy="24" r="2.7" fill={isDark ? '#C98512' : '#E0A21F'} />
+    <circle cx="13.5" cy="32.5" r="2.7" fill={isDark ? '#3B7D4F' : '#4E9A63'} />
+    <line
+      x1="20"
+      y1="11.5"
+      x2="20"
+      y2="36.5"
+      stroke={isDark ? '#BFD2E6' : '#2D4A6E'}
+      stroke-width="1.8"
+      stroke-linecap="round"
+    />
+    <path
+      d="M24.8 24.5L29.6 29.4L38.2 18.2"
+      stroke={isDark ? '#0F2036' : '#FBFDFF'}
+      stroke-width="3.2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+  </svg>
+
+  {variant !== 'mark' && (
+    <span
+      class={`font-serif font-extrabold leading-none tracking-tight ${
+        size === 'sm' ? 'text-[1.3rem]' : 'text-[1.45rem]'
+      } ${isDark ? 'text-sheet' : 'text-ink'}`}
+    >
+      Norma<span class={isDark ? 'text-manila-deep' : 'text-stamp'}>AlDia</span>
+    </span>
+  )}
+</span>

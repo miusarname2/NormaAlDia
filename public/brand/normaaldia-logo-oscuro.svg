@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 265 52" fill="none">
+  <g transform="translate(2, 2)">
+    <rect width="48" height="48" rx="10" fill="#FBFDFF"/>
+    <circle cx="13.5" cy="15.5" r="2.7" fill="#B83A2B"/>
+    <circle cx="13.5" cy="24" r="2.7" fill="#C98512"/>
+    <circle cx="13.5" cy="32.5" r="2.7" fill="#3B7D4F"/>
+    <line x1="20" y1="11.5" x2="20" y2="36.5" stroke="#BFD2E6" stroke-width="1.8" stroke-linecap="round"/>
+    <path d="M24.8 24.5L29.6 29.4L38.2 18.2" stroke="#0F2036" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="64" y="34" fill="#FBFDFF" font-family="Georgia, 'Times New Roman', serif" font-size="27" font-weight="700" letter-spacing="-0.5">Norma<tspan fill="#8FBBE6">AlDia</tspan></text>
+</svg>

@@ -1,0 +1,25 @@
+# Ficha de Producto: NormaAlDia (normaaldia.omag.cloud)
+
+## 1. Identidad
+- **Nombre comercial:** NormaAlDia (una herramienta de OMAG Cloud)
+- **Ubicación:** Bucaramanga, Santander, Colombia
+- **Categoría:** Control de vencimientos y alertas preventivas SG-SST / PESV para pymes operativas en Colombia
+- **Público objetivo:** Jefes de Talento Humano, Coordinadores SG-SST, Gerentes Administrativos y Dueños de pymes operativas (10 a 100 trabajadores) en metalmecánica, transporte de carga, trabajo en alturas, manufactura, mantenimiento eléctrico, agroindustria y obra civil.
+
+## 2. Qué resuelve
+Muchas pymes en Colombia llevan las fechas de exámenes ocupacionales, reentrenamientos de alturas, licencias de conducción, SOAT, tecnomecánica y recarga de extintores en archivos de Excel que nadie abre a tiempo. NormaAlDia centraliza esos vencimientos en un tablero tipo semáforo (Verde: más de 30 días, Amarillo: 6 a 30 días, Rojo: 5 días o vencido), avisa por correo y WhatsApp a los 30, 15 y 5 días, y permite exportar el estado en PDF para inspecciones o auditorías del Ministerio del Trabajo.
+
+## 3. Alcance claro
+NormaAlDia es una herramienta tecnológica de seguimiento documental y alertas tempranas. No reemplaza la licencia ni el criterio profesional de un especialista en Seguridad y Salud en el Trabajo.
+
+## 4. Precios y cobro en Colombia
+- **Prueba piloto:** 15 días gratis sin tarjeta de crédito, con carga asistida de los primeros 10 trabajadores o activos.
+- **Micro (hasta 15 trabajadores):** $79.000 COP/mes ($790.000/año).
+- **Pyme (hasta 40 trabajadores):** $139.000 COP/mes ($1.390.000/año). Cupo Fundador: $89.000 COP/mes congelado durante 6 meses para las primeras 5 empresas.
+- **Operación (hasta 100 trabajadores):** $229.000 COP/mes ($2.290.000/año).
+- **Pagos:** Transferencia bancaria, link Wompi (PSE/tarjeta) y cuenta de cobro formal con RUT actualizado para Documento Soporte DIAN.
+
+## 5. Contacto
+- Web: https://normaaldia.omag.cloud/
+- Demo interactiva: https://normaaldia.omag.cloud/demo
+- Correo: oscar@normaaldia.omag.cloud

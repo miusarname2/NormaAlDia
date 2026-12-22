@@ -1,0 +1,43 @@
+---
+import Logo from './Logo.astro';
+import { SITE, buildWhatsAppUrl } from '../config/site';
+
+const year = new Date().getFullYear();
+const waSupport = buildWhatsAppUrl('Hola, necesito información o soporte sobre NormaAlDia.');
+---
+
+<footer class="bg-paper border-t border-rule py-12 no-print">
+  <div class="wrap">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-8">
+      <div>
+        <a href="/" aria-label="NormaAlDia, inicio">
+          <Logo variant="light" size="sm" />
+        </a>
+        <p class="mt-3 text-[0.95rem] text-ink-soft max-w-sm">
+          Semáforo ligero de vencimientos SG-SST y PESV para pymes operativas en Colombia.
+        </p>
+        <p class="mt-1 text-[0.84rem] text-ink-soft">
+          Una herramienta de {SITE.owner} · {SITE.city}
+        </p>
+      </div>
+
+      <nav class="flex flex-wrap gap-x-7 gap-y-2 font-semibold text-[0.95rem]" aria-label="Navegación del pie de página">
+        <a href="/#como-funciona" class="hover:text-stamp">Cómo funciona</a>
+        <a href="/#problema-solucion" class="hover:text-stamp">Antes y después</a>
+        <a href="/demo" class="hover:text-stamp">Semáforo en vivo</a>
+        <a href="/#precios" class="hover:text-stamp">Precios</a>
+        <a href="/#faq" class="hover:text-stamp">Preguntas</a>
+      </nav>
+    </div>
+
+    <div class="mt-10 pt-6 border-t border-rule flex flex-col sm:flex-row justify-between gap-3 text-[0.875rem] text-ink-soft">
+      <p>© {year} {SITE.name}. Todos los derechos reservados.</p>
+      <p class="flex flex-wrap gap-x-5 gap-y-1">
+        <a href="/privacidad" class="hover:text-ink underline underline-offset-4">Privacidad (Ley 1581)</a>
+        <a href="/terminos" class="hover:text-ink underline underline-offset-4">Términos de servicio</a>
+        <a href={waSupport} target="_blank" rel="noopener noreferrer" class="hover:text-ink underline underline-offset-4">Soporte WhatsApp</a>
+        <a href={`mailto:${SITE.email}`} class="hover:text-ink underline underline-offset-4">{SITE.email}</a>
+      </p>
+    </div>
+  </div>
+</footer>

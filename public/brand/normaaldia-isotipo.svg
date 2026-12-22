@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+  <rect width="48" height="48" rx="10" fill="#0F2036"/>
+  <!-- Lomo vertical tipo semáforo (3 puntos de estado) -->
+  <circle cx="13.5" cy="15.5" r="2.7" fill="#C84B3C"/>
+  <circle cx="13.5" cy="24" r="2.7" fill="#E0A21F"/>
+  <circle cx="13.5" cy="32.5" r="2.7" fill="#4E9A63"/>
+  <!-- Separador sutil tipo carpeta -->
+  <line x1="20" y1="11.5" x2="20" y2="36.5" stroke="#2D4A6E" stroke-width="1.8" stroke-linecap="round"/>
+  <!-- Marca de verificación "Al Día" sobre hoja -->
+  <path d="M24.8 24.5L29.6 29.4L38.2 18.2" stroke="#FBFDFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
