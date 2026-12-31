@@ -1,5 +1,5 @@
 ---
-import { SITE, buildWhatsAppUrl } from '../config/site';
+import { buildWhatsAppUrl } from '../config/site';
 
 const waFaq = buildWhatsAppUrl(
   'Hola, tengo una pregunta sobre cómo llevar los vencimientos de SG-SST y PESV en NormaAlDia.'
@@ -46,14 +46,12 @@ const faqJsonLd = {
 };
 ---
 
-<section id="faq" class="py-20 md:py-26">
-  <div class="wrap grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16">
+<section id="faq" class="section-pad">
+  <div class="wrap grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
     <div class="lg:col-span-4">
-      <div class="lg:sticky lg:top-28">
-        <h2 class="h-section !text-[clamp(1.9rem,3vw,2.5rem)]">
-          Lo que casi todos preguntan antes de empezar
-        </h2>
-        <p class="mt-6 text-ink-soft">
+      <div class="lg:sticky lg:top-24">
+        <h2 class="h-section">Preguntas frecuentes</h2>
+        <p class="mt-4 text-ink-soft">
           ¿Quieres confirmar si encaja con los vencimientos de tu empresa?{' '}
           <a href={waFaq} target="_blank" rel="noopener noreferrer" class="link-ink">
             Escríbenos por WhatsApp.
@@ -66,13 +64,18 @@ const faqJsonLd = {
       {faqs.map((faq, index) => (
         <details class="group border-t border-ink first:border-t-2" open={index === 0}>
           <summary class="flex items-start justify-between gap-6 py-5 cursor-pointer list-none [&::-webkit-details-marker]:hidden">
-            <h3 class="font-serif font-bold text-[1.28rem] md:text-[1.42rem] leading-snug">{faq.q}</h3>
-            <span
-              class="font-serif font-bold text-[2rem] leading-none text-stamp shrink-0 transition-transform duration-200 group-open:rotate-45"
+            <h3 class="h-sub text-ink">{faq.q}</h3>
+            <svg
+              class="w-5 h-5 text-stamp shrink-0 mt-1 transition-transform duration-150 group-open:rotate-45"
+              viewBox="0 0 20 20"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
               aria-hidden="true"
             >
-              +
-            </span>
+              <path d="M10 4v12M4 10h12" />
+            </svg>
           </summary>
           <p class="pb-6 pr-8 max-w-2xl text-ink-soft">{faq.a}</p>
         </details>
