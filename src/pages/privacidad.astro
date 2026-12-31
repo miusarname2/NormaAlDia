@@ -11,45 +11,52 @@ import { SITE } from '../config/site';
   path="/privacidad"
 >
   <Navbar />
-  <main class="py-16 md:py-22">
-    <div class="wrap max-w-3xl">
-      <p class="text-[0.82rem] font-bold uppercase tracking-wider text-stamp">
-        Protección de datos · Ley 1581 de 2012
-      </p>
-      <h1 class="h-section mt-2">Política de Privacidad</h1>
-      <p class="mt-2 text-[0.9rem] text-ink-soft">Última actualización: diciembre de 2026</p>
+  <main class="section-pad">
+    <div class="wrap grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+      <div class="lg:col-span-4 lg:sticky lg:top-24">
+        <h1 class="h-section">Política de Privacidad</h1>
+        <p class="mt-3 text-[0.875rem] text-ink-soft">
+          Ley 1581 de 2012. Última actualización: diciembre de 2026.
+        </p>
+        <p class="mt-6">
+          <a href="/" class="link-ink inline-flex items-center gap-2 text-[0.875rem]">
+            <svg class="w-4 h-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M13 8H3M7 4L3 8l4 4" />
+            </svg>
+            Volver al inicio
+          </a>
+        </p>
+      </div>
 
-      <div class="mt-8 space-y-6 text-[1rem] text-ink-soft leading-relaxed">
+      <div class="lg:col-span-8 max-w-[65ch] space-y-8 text-[1rem] text-ink-soft leading-relaxed">
         <section>
-          <h2 class="font-serif font-bold text-[1.4rem] text-ink mb-2">1. Responsable del tratamiento</h2>
+          <h2 class="h-sub text-ink mb-2">1. Responsable del tratamiento</h2>
           <p>
             {SITE.name} (operado bajo {SITE.owner}, {SITE.city}) es responsable de los datos suministrados a través de este sitio web. Para cualquier solicitud escribe a <a href={`mailto:${SITE.email}`} class="link-ink">{SITE.email}</a>.
           </p>
         </section>
 
         <section>
-          <h2 class="font-serif font-bold text-[1.4rem] text-ink mb-2">2. Finalidad de los datos</h2>
+          <h2 class="h-sub text-ink mb-2">2. Finalidad de los datos</h2>
           <p>
             Los datos de contacto empresarial y los vencimientos documentales cargados durante la prueba o suscripción se utilizan exclusivamente para operar el tablero semáforo, enviar las alertas preventivas programadas, generar reportes internos y prestar soporte técnico.
           </p>
         </section>
 
         <section>
-          <h2 class="font-serif font-bold text-[1.4rem] text-ink mb-2">3. Confidencialidad y portabilidad</h2>
+          <h2 class="h-sub text-ink mb-2">3. Confidencialidad y portabilidad</h2>
           <p>
             La información de tus trabajadores, vehículos o equipos pertenece únicamente a tu empresa. No vendemos ni compartimos tus registros con terceros y puedes solicitar la exportación o eliminación definitiva de tus datos en cualquier momento.
           </p>
         </section>
 
         <section>
-          <h2 class="font-serif font-bold text-[1.4rem] text-ink mb-2">4. Derechos del titular (Habeas Data)</h2>
+          <h2 class="h-sub text-ink mb-2">4. Derechos del titular (Habeas Data)</h2>
           <p>
             Conforme a la Ley 1581 de 2012 y el Decreto 1377 de 2013, puedes conocer, actualizar, rectificar o suprimir tus datos escribiendo a <a href={`mailto:${SITE.email}`} class="link-ink">{SITE.email}</a>.
           </p>
         </section>
       </div>
-
-      <p class="mt-10"><a href="/" class="link-ink">← Volver al inicio</a></p>
     </div>
   </main>
   <Footer />
