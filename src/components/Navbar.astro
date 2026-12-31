@@ -5,20 +5,29 @@ import { SITE, buildWhatsAppUrl } from '../config/site';
 const waNav = buildWhatsAppUrl(
   'Hola, quisiera ver cómo funciona el semáforo de vencimientos SG-SST de NormaAlDia para mi empresa.'
 );
+
+const pathname = Astro.url.pathname;
+const isDemo = pathname === '/demo' || pathname === '/demo/';
 ---
 
-<header class="sticky top-0 z-50 bg-paper/92 backdrop-blur-sm border-b border-rule no-print">
+<header class="sticky top-0 z-40 bg-paper border-b border-rule no-print">
   <div class="wrap flex items-center justify-between h-16 gap-4">
     <a href="/" aria-label="NormaAlDia, inicio">
       <Logo variant="light" />
     </a>
 
-    <nav class="hidden md:flex items-center gap-7 text-[0.95rem] font-semibold text-ink-soft" aria-label="Navegación principal">
-      <a href="/#como-funciona" class="hover:text-ink transition-colors">Cómo funciona</a>
-      <a href="/#problema-solucion" class="hover:text-ink transition-colors">El problema</a>
-      <a href="/demo" class="hover:text-stamp transition-colors text-ink">Semáforo en vivo</a>
-      <a href="/#precios" class="hover:text-ink transition-colors">Precios</a>
-      <a href="/#faq" class="hover:text-ink transition-colors">Preguntas</a>
+    <nav class="hidden md:flex items-center gap-6 text-[0.875rem] font-semibold text-ink-soft" aria-label="Navegación principal">
+      <a href="/#como-funciona" class="nav-link transition-colors">Cómo funciona</a>
+      <a href="/#problema-solucion" class="nav-link transition-colors">El problema</a>
+      <a
+        href="/demo"
+        class={`nav-link transition-colors ${isDemo ? 'text-stamp font-bold' : 'text-ink'}`}
+        aria-current={isDemo ? 'page' : undefined}
+      >
+        Semáforo
+      </a>
+      <a href="/#precios" class="nav-link transition-colors">Precios</a>
+      <a href="/#faq" class="nav-link transition-colors">Preguntas</a>
     </nav>
 
     <div class="flex items-center gap-4">
@@ -26,40 +35,41 @@ const waNav = buildWhatsAppUrl(
         href={waNav}
         target="_blank"
         rel="noopener noreferrer"
-        class="hidden sm:inline link-ink text-[0.95rem]"
+        class="hidden sm:inline link-ink text-[0.875rem]"
       >
         WhatsApp
       </a>
-      <a href="/#cta-final" class="btn btn-primary !py-2 !px-4 !text-[0.93rem]">
+      <a href="/#cta-final" class="btn btn-primary btn-sm">
         Probar {SITE.trialDays} días
       </a>
 
       <button
         id="na-mobile-btn"
         type="button"
-        class="md:hidden p-1.5 rounded border border-ink/30 text-ink hover:bg-sheet"
+        class="md:hidden p-2 rounded-[6px] border border-rule bg-sheet text-ink"
         aria-label="Abrir menú"
         aria-expanded="false"
+        aria-controls="na-mobile-menu"
       >
-        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
           <path d="M4 7h16M4 12h16M4 17h16" />
         </svg>
       </button>
     </div>
   </div>
 
-  <div id="na-mobile-menu" class="hidden md:hidden border-t border-rule bg-paper px-5 py-4 space-y-3">
-    <a href="/#como-funciona" class="block py-1 font-semibold text-ink-soft hover:text-ink">Cómo funciona</a>
-    <a href="/#problema-solucion" class="block py-1 font-semibold text-ink-soft hover:text-ink">El problema</a>
-    <a href="/demo" class="block py-1 font-semibold text-stamp">Ver semáforo en vivo</a>
-    <a href="/#precios" class="block py-1 font-semibold text-ink-soft hover:text-ink">Precios</a>
-    <a href="/#faq" class="block py-1 font-semibold text-ink-soft hover:text-ink">Preguntas</a>
-    <div class="pt-3 border-t border-rule flex flex-col gap-2.5">
+  <div id="na-mobile-menu" class="hidden md:hidden border-t border-rule bg-paper px-5 py-4 space-y-2">
+    <a href="/#como-funciona" class="block py-2 font-semibold text-ink-soft nav-link">Cómo funciona</a>
+    <a href="/#problema-solucion" class="block py-2 font-semibold text-ink-soft nav-link">El problema</a>
+    <a href="/demo" class={`block py-2 font-semibold ${isDemo ? 'text-stamp' : 'text-ink'}`}>Semáforo</a>
+    <a href="/#precios" class="block py-2 font-semibold text-ink-soft nav-link">Precios</a>
+    <a href="/#faq" class="block py-2 font-semibold text-ink-soft nav-link">Preguntas</a>
+    <div class="pt-3 border-t border-rule flex flex-col gap-3">
       <a href={waNav} target="_blank" rel="noopener noreferrer" class="btn btn-ghost w-full">
         Escribir por WhatsApp
       </a>
       <a href="/#cta-final" class="btn btn-primary w-full">
-        Empezar {SITE.trialDays} días gratis
+        Probar {SITE.trialDays} días
       </a>
     </div>
   </div>
