@@ -6,20 +6,20 @@ const waDirect = buildWhatsAppUrl(
 );
 ---
 
-<section id="cta-final" class="py-20 md:py-26 bg-paper-deep">
-  <div class="wrap grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-16 items-start">
+<section id="cta-final" class="section-pad bg-paper-deep border-t border-rule">
+  <div class="wrap grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
     <div class="lg:col-span-5">
-      <h2 class="font-serif font-extrabold text-[clamp(2.3rem,4.8vw,3.45rem)] leading-[1.02] tracking-[-0.02em]">
+      <h2 class="h-section">
         Pon tus vencimientos al día esta semana
       </h2>
-      <p class="lead mt-6">
+      <p class="lead mt-4">
         Empieza los {SITE.trialDays} días de prueba. Si me compartes tu Excel actual, subo yo tus primeros 10 trabajadores o activos y ves tu semáforo el mismo día.
       </p>
 
-      <ul class="mt-8 space-y-2 text-ink-soft">
-        <li>• Sin tarjeta ni permanencia.</li>
-        <li>• Yo cargo tu primera tanda de datos.</li>
-        <li>• Cupo fundador: {SITE.founderPrice} COP/mes por 6 meses.</li>
+      <ul class="mt-6 space-y-2 text-ink-soft list-disc pl-5">
+        <li>Sin tarjeta ni permanencia.</li>
+        <li>Yo cargo tu primera tanda de datos.</li>
+        <li class="tabular-nums">Cupo fundador: {SITE.founderPrice} COP/mes por 6 meses.</li>
       </ul>
 
       <p class="mt-8 text-ink-soft">
@@ -28,17 +28,16 @@ const waDirect = buildWhatsAppUrl(
           Agenda una llamada.
         </a>
       </p>
-      <p class="mt-2 text-[0.94rem] text-ink-soft">
-        O escríbeme a <a href={`mailto:${SITE.email}`} class="font-bold text-ink hover:text-stamp">{SITE.email}</a>
+      <p class="mt-2 text-[0.875rem] text-ink-soft">
+        O escríbeme a <a href={`mailto:${SITE.email}`} class="font-bold text-ink nav-link underline underline-offset-4">{SITE.email}</a>
       </p>
     </div>
 
-    <div class="lg:col-span-7 relative">
-
-      <div class="sheet px-6 sm:px-10 pt-10 pb-9 max-w-2xl lg:ml-auto">
-        <div id="na-form-success" class="hidden py-4">
-          <h3 class="font-serif font-extrabold text-[1.9rem] leading-tight mb-3">Recibí tu ficha</h3>
-          <p id="na-success-note" class="text-ink-soft mb-7">
+    <div class="lg:col-span-7">
+      <div class="sheet p-6 sm:p-8 max-w-2xl lg:ml-auto">
+        <div id="na-form-success" class="hidden py-2">
+          <h3 class="h-sub text-ink mb-2">Recibí tu ficha</h3>
+          <p id="na-success-note" class="text-ink-soft mb-6">
             Ya tengo los datos de tu empresa. Te escribo hoy para activar los {SITE.trialDays} días y subir tus primeros 10 registros.
           </p>
           <div class="flex flex-col sm:flex-row gap-3">
@@ -47,9 +46,9 @@ const waDirect = buildWhatsAppUrl(
               href={waDirect}
               target="_blank"
               rel="noopener noreferrer"
-              class="btn bg-[#25d366] text-white !border-ink"
+              class="btn btn-wa"
             >
-              <span>Abrir chat de WhatsApp</span>
+              Abrir chat de WhatsApp
             </a>
             <button type="button" id="na-btn-reset" class="btn btn-ghost">Enviar otra solicitud</button>
           </div>
@@ -57,17 +56,18 @@ const waDirect = buildWhatsAppUrl(
 
         <form
           id="na-lead-form"
-          class="space-y-7"
+          class="space-y-6"
+          novalidate
           data-web3forms-key={SITE.web3formsKey}
           data-wa-number={SITE.whatsappNumber}
         >
-          <h3 class="font-serif font-bold text-[1.6rem] leading-tight">Ficha de la empresa</h3>
+          <h3 class="h-sub text-ink">Ficha de la empresa</h3>
 
           <input type="checkbox" name="botcheck" class="hidden" tabindex="-1" autocomplete="off" />
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-7">
-            <div>
-              <label for="company_name" class="block font-bold text-[0.95rem] mb-1">Nombre de la empresa *</label>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="space-y-1.5">
+              <label for="company_name" class="block font-bold text-[0.875rem] text-ink">Nombre de la empresa</label>
               <input
                 type="text"
                 id="company_name"
@@ -77,9 +77,10 @@ const waDirect = buildWhatsAppUrl(
                 class="field"
                 autocomplete="organization"
               />
+              <p class="hidden text-[0.875rem] text-bad" data-error-for="company_name"></p>
             </div>
-            <div>
-              <label for="contact_name" class="block font-bold text-[0.95rem] mb-1">Tu nombre y cargo *</label>
+            <div class="space-y-1.5">
+              <label for="contact_name" class="block font-bold text-[0.875rem] text-ink">Tu nombre y cargo</label>
               <input
                 type="text"
                 id="contact_name"
@@ -89,9 +90,10 @@ const waDirect = buildWhatsAppUrl(
                 class="field"
                 autocomplete="name"
               />
+              <p class="hidden text-[0.875rem] text-bad" data-error-for="contact_name"></p>
             </div>
-            <div>
-              <label for="work_email" class="block font-bold text-[0.95rem] mb-1">Correo de trabajo *</label>
+            <div class="space-y-1.5">
+              <label for="work_email" class="block font-bold text-[0.875rem] text-ink">Correo de trabajo</label>
               <input
                 type="email"
                 id="work_email"
@@ -101,9 +103,10 @@ const waDirect = buildWhatsAppUrl(
                 class="field"
                 autocomplete="email"
               />
+              <p class="hidden text-[0.875rem] text-bad" data-error-for="work_email"></p>
             </div>
-            <div>
-              <label for="phone_number" class="block font-bold text-[0.95rem] mb-1">WhatsApp o celular *</label>
+            <div class="space-y-1.5">
+              <label for="phone_number" class="block font-bold text-[0.875rem] text-ink">WhatsApp o celular</label>
               <input
                 type="tel"
                 id="phone_number"
@@ -113,12 +116,13 @@ const waDirect = buildWhatsAppUrl(
                 class="field"
                 autocomplete="tel"
               />
+              <p class="hidden text-[0.875rem] text-bad" data-error-for="phone_number"></p>
             </div>
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-7">
-            <div>
-              <label for="employee_range" class="block font-bold text-[0.95rem] mb-1">Trabajadores activos</label>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="space-y-1.5">
+              <label for="employee_range" class="block font-bold text-[0.875rem] text-ink">Trabajadores activos</label>
               <select id="employee_range" name="trabajadores" class="field">
                 <option value="1-15">1 a 15 trabajadores (Plan Micro)</option>
                 <option value="16-40" selected>16 a 40 trabajadores (Plan Pyme)</option>
@@ -126,8 +130,8 @@ const waDirect = buildWhatsAppUrl(
                 <option value="100+">Más de 100 trabajadores</option>
               </select>
             </div>
-            <div>
-              <label for="main_need" class="block font-bold text-[0.95rem] mb-1">¿Qué necesitas controlar primero?</label>
+            <div class="space-y-1.5">
+              <label for="main_need" class="block font-bold text-[0.875rem] text-ink">Qué necesitas controlar primero</label>
               <select id="main_need" name="prioridad" class="field">
                 <option value="EMO y cursos de alturas">Exámenes médicos (EMO) y alturas</option>
                 <option value="PESV, licencias y flota">PESV, licencias, SOAT y RTM</option>
@@ -137,7 +141,11 @@ const waDirect = buildWhatsAppUrl(
             </div>
           </div>
 
-          <div id="na-form-error" class="hidden p-3 rounded bg-[#fde8e6] border border-bad/40 text-bad text-[0.92rem]"></div>
+          <div
+            id="na-form-error"
+            role="alert"
+            class="hidden p-3 rounded-[6px] bg-[#fde8e6] border border-bad/40 text-bad text-[0.875rem]"
+          ></div>
 
           <div class="pt-2 flex flex-col sm:flex-row gap-3">
             <button type="submit" id="na-submit-btn" class="btn btn-primary w-full sm:w-auto">
@@ -148,7 +156,7 @@ const waDirect = buildWhatsAppUrl(
             </button>
           </div>
 
-          <p class="text-[0.82rem] text-ink-soft">
+          <p class="text-[0.875rem] text-ink-soft">
             Al enviar aceptas nuestra <a href="/privacidad" class="underline hover:text-ink">Política de Privacidad (Ley 1581)</a>.
           </p>
         </form>
@@ -167,6 +175,42 @@ const waDirect = buildWhatsAppUrl(
   const waDirectBtn = document.getElementById('na-wa-direct-btn');
   const resetBtn = document.getElementById('na-btn-reset');
 
+  const fieldMessages: Record<string, (el: HTMLInputElement) => string> = {
+    company_name: () => 'Escribe el nombre de tu empresa.',
+    contact_name: () => 'Escribe tu nombre y cargo.',
+    work_email: (el) =>
+      el.value.trim() ? 'Escribe un correo válido, por ejemplo nombre@empresa.com.' : 'Escribe tu correo de trabajo.',
+    phone_number: () => 'Escribe un número de WhatsApp o celular para contactarte.',
+  };
+
+  function setFieldError(id: string, message: string) {
+    const input = document.getElementById(id) as HTMLInputElement | null;
+    const msg = document.querySelector<HTMLElement>(`[data-error-for="${id}"]`);
+    if (!input || !msg) return;
+    if (message) {
+      input.setAttribute('aria-invalid', 'true');
+      msg.textContent = message;
+      msg.classList.remove('hidden');
+    } else {
+      input.removeAttribute('aria-invalid');
+      msg.textContent = '';
+      msg.classList.add('hidden');
+    }
+  }
+
+  function validateForm(): boolean {
+    let firstInvalid: HTMLInputElement | null = null;
+    Object.entries(fieldMessages).forEach(([id, getMsg]) => {
+      const input = document.getElementById(id) as HTMLInputElement | null;
+      if (!input) return;
+      const valid = input.value.trim().length > 0 && input.checkValidity();
+      setFieldError(id, valid ? '' : getMsg(input));
+      if (!valid && !firstInvalid) firstInvalid = input;
+    });
+    firstInvalid?.focus();
+    return !firstInvalid;
+  }
+
   function buildWaMessage() {
     if (!form) return '';
     const fd = new FormData(form);
@@ -177,26 +221,30 @@ const waDirect = buildWhatsAppUrl(
     const trabajadores = (fd.get('trabajadores') as string) || '';
     const prioridad = (fd.get('prioridad') as string) || '';
 
-    return (
-      `Hola NormaAlDia, quiero activar los 15 días gratis para mi empresa:
-` +
-      `• Empresa: ${empresa}
-` +
-      `• Contacto: ${contacto}
-` +
-      `• Correo: ${email}
-` +
-      `• WhatsApp: ${whatsapp}
-` +
-      `• Trabajadores: ${trabajadores}
-` +
-      `• Prioridad: ${prioridad}`
-    );
+    return [
+      'Hola NormaAlDia, quiero activar los 15 días gratis para mi empresa:',
+      `Empresa: ${empresa}`,
+      `Contacto: ${contacto}`,
+      `Correo: ${email}`,
+      `WhatsApp: ${whatsapp}`,
+      `Trabajadores: ${trabajadores}`,
+      `Prioridad: ${prioridad}`,
+    ].join('\n');
   }
 
   if (form && successBox && waConfirm) {
     const web3Key = (form.dataset.web3formsKey || '').trim();
     const waNumber = (form.dataset.waNumber || '').trim();
+
+    Object.keys(fieldMessages).forEach((id) => {
+      const input = document.getElementById(id) as HTMLInputElement | null;
+      input?.addEventListener('input', () => {
+        if (input.getAttribute('aria-invalid') === 'true') {
+          const valid = input.value.trim().length > 0 && input.checkValidity();
+          if (valid) setFieldError(id, '');
+        }
+      });
+    });
 
     waDirectBtn?.addEventListener('click', () => {
       const url = `https://wa.me/${waNumber}?text=${encodeURIComponent(buildWaMessage())}`;
@@ -207,13 +255,15 @@ const waDirect = buildWhatsAppUrl(
       e.preventDefault();
       errorBox?.classList.add('hidden');
 
+      if (!validateForm()) return;
+
       const waUrl = `https://wa.me/${waNumber}?text=${encodeURIComponent(buildWaMessage())}`;
       waConfirm.href = waUrl;
 
       if (web3Key) {
         if (submitBtn) {
           submitBtn.disabled = true;
-          submitBtn.textContent = 'Enviando ficha...';
+          submitBtn.textContent = 'Enviando ficha';
         }
         try {
           const payload = Object.fromEntries(new FormData(form).entries());
@@ -236,7 +286,7 @@ const waDirect = buildWhatsAppUrl(
         } catch {
           if (errorBox) {
             errorBox.textContent =
-              'No pudimos enviar el formulario por conexión. Puedes enviarnos tu ficha directamente con el botón de WhatsApp.';
+              'No se envió la ficha por un problema de conexión. Tus datos siguen en el formulario; puedes enviarla con el botón de WhatsApp.';
             errorBox.classList.remove('hidden');
           }
         } finally {
@@ -258,6 +308,8 @@ const waDirect = buildWhatsAppUrl(
 
     resetBtn?.addEventListener('click', () => {
       form.reset();
+      Object.keys(fieldMessages).forEach((id) => setFieldError(id, ''));
+      errorBox?.classList.add('hidden');
       successBox.classList.add('hidden');
       form.classList.remove('hidden');
     });

@@ -7,8 +7,8 @@ const plans = [
     limit: 'Hasta 15 trabajadores',
     monthly: '$79.000',
     annual: '$790.000',
-    annualEquiv: '~$65.833 / mes',
-    desc: 'Ideal para talleres, contratistas pequeños y cuadrillas operativas que hoy usan Excel.',
+    annualEquiv: '$65.833 / mes',
+    desc: 'Para talleres, contratistas pequeños y cuadrillas operativas que hoy usan Excel.',
     featured: false,
     features: [
       'Tablero semáforo web (verde, amarillo y rojo)',
@@ -22,7 +22,7 @@ const plans = [
     limit: 'Hasta 40 trabajadores',
     monthly: '$139.000',
     annual: '$1.390.000',
-    annualEquiv: '~$115.833 / mes',
+    annualEquiv: '$115.833 / mes',
     desc: 'Para empresas con planta, obra o vehículos.',
     featured: true,
     features: [
@@ -38,7 +38,7 @@ const plans = [
     limit: 'Hasta 100 trabajadores',
     monthly: '$229.000',
     annual: '$2.290.000',
-    annualEquiv: '~$190.833 / mes',
+    annualEquiv: '$190.833 / mes',
     desc: 'Para empresas con varias sedes, turnos rotativos o control de contratistas.',
     featured: false,
     features: [
@@ -51,7 +51,7 @@ const plans = [
 ];
 ---
 
-<section id="precios" class="py-20 md:py-26 bg-paper-deep border-y border-rule">
+<section id="precios" class="section-pad bg-paper-deep border-y border-rule">
   <div class="wrap">
     <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
       <div class="max-w-2xl">
@@ -61,12 +61,16 @@ const plans = [
         </p>
       </div>
 
-      <div class="inline-flex items-center p-1 bg-sheet border-2 border-ink rounded-[10px_7px_11px_6px] self-start">
+      <div
+        class="inline-flex items-center p-1 bg-sheet border border-rule rounded-[10px] self-start"
+        role="group"
+        aria-label="Frecuencia de facturación"
+      >
         <button
           type="button"
           id="na-bill-monthly"
           aria-pressed="true"
-          class="px-4 py-1.5 rounded-[7px] text-[0.9rem] font-bold bg-stamp text-sheet cursor-pointer transition-colors"
+          class="px-4 py-2 rounded-[6px] text-[0.875rem] font-bold bg-ink text-sheet cursor-pointer transition-colors"
         >
           Mensual
         </button>
@@ -74,81 +78,83 @@ const plans = [
           type="button"
           id="na-bill-annual"
           aria-pressed="false"
-          class="px-4 py-1.5 rounded-[7px] text-[0.9rem] font-bold text-ink-soft hover:text-ink cursor-pointer transition-colors"
+          class="px-4 py-2 rounded-[6px] text-[0.875rem] font-bold text-ink-soft cursor-pointer transition-colors"
         >
-          Anual <span class="text-[0.8rem] font-normal ml-1">(2 meses gratis)</span>
+          Anual (2 meses gratis)
         </button>
       </div>
     </div>
 
-    <div class="sheet p-5 sm:p-6 mb-10 border-l-[5px] border-stamp flex flex-col md:flex-row md:items-center justify-between gap-4">
+    <div class="sheet p-6 mb-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
       <div>
-        <p class="text-[0.8rem] font-bold uppercase tracking-wider text-stamp">
-          Cupo fundador · {SITE.founderSlots} empresas
+        <h3 class="h-sub text-ink">
+          Cupo fundador para las primeras {SITE.founderSlots} empresas
+        </h3>
+        <p class="text-[1rem] text-ink mt-1">
+          Plan Pyme congelado a <strong class="tabular-nums">{SITE.founderPrice} COP/mes</strong> durante 6 meses.
         </p>
-        <p class="font-serif font-bold text-[1.45rem] leading-snug text-ink mt-1">
-          Plan Pyme congelado a {SITE.founderPrice} COP/mes durante 6 meses
-        </p>
-        <p class="text-[0.95rem] text-ink-soft mt-1">
-          Aplica después de los {SITE.trialDays} días gratis, para las primeras {SITE.founderSlots} empresas que lo activen en enero. A cambio te pido comentarios para seguir mejorándolo.
+        <p class="text-[0.875rem] text-ink-soft mt-1">
+          Aplica después de los {SITE.trialDays} días gratis si lo activas en enero, a cambio de comentarios para seguir mejorándolo.
         </p>
       </div>
-      <a href="#cta-final" class="btn btn-primary shrink-0">
+      <a href="#cta-final" class="btn btn-ghost shrink-0">
         Reservar cupo fundador
       </a>
     </div>
 
-    <div class="grid grid-cols-1 lg:grid-cols-3 gap-7 items-stretch">
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
       {plans.map((plan) => (
         <article
-          class={`sheet p-6 sm:p-7 flex flex-col justify-between ${
-            plan.featured ? 'border-2 border-stamp' : 'border border-rule'
+          class={`sheet p-6 flex flex-col justify-between ${
+            plan.featured ? 'border-2 border-stamp' : ''
           }`}
         >
           <div>
-            <div class="flex items-start justify-between gap-2">
+            <div class="flex items-start justify-between gap-3">
               <div>
-                <h3 class="font-serif font-extrabold text-[1.6rem] leading-tight text-ink">{plan.name}</h3>
-                <p class="text-[0.88rem] font-bold text-stamp mt-0.5">{plan.limit}</p>
+                <h3 class="h-sub text-ink">{plan.name}</h3>
+                <p class="text-[0.875rem] font-semibold text-ink-soft mt-1">{plan.limit}</p>
               </div>
               {plan.featured && (
-                <span class="px-2.5 py-0.5 rounded bg-manila text-ink text-[0.76rem] font-bold uppercase tracking-wider">
+                <span class="px-2.5 py-1 rounded-[6px] bg-manila text-ink text-[0.875rem] font-bold leading-none shrink-0">
                   Recomendado
                 </span>
               )}
             </div>
 
-            <p class="mt-3 text-[0.95rem] text-ink-soft min-h-[3rem]">{plan.desc}</p>
+            <p class="mt-3 text-[0.875rem] text-ink-soft">{plan.desc}</p>
 
             <div class="mt-5 pb-5 border-b border-rule">
-              <div class="flex items-baseline gap-1.5">
+              <div class="flex items-baseline gap-2">
                 <span
-                  class="font-serif font-extrabold text-[2.2rem] leading-none text-ink"
+                  class="metric text-ink"
                   data-na-monthly={plan.monthly}
                   data-na-annual={plan.annual}
                 >
                   {plan.monthly}
                 </span>
-                <span class="text-[0.9rem] text-ink-soft" data-na-unit>
+                <span class="text-[0.875rem] text-ink-soft whitespace-nowrap" data-na-unit>
                   COP / mes
                 </span>
               </div>
-              <p class="mt-1.5 text-[0.84rem] font-bold text-ok h-5" data-na-note={plan.annualEquiv}>
-                Incluye {SITE.trialDays} días de prueba
+              <p class="mt-2 text-[0.875rem] font-semibold text-ok min-h-[1.25rem] tabular-nums" data-na-note={plan.annualEquiv}>
+                Incluye {SITE.trialDays} días de prueba gratis
               </p>
             </div>
 
-            <ul class="mt-5 space-y-2.5 text-[0.96rem] text-ink">
+            <ul class="mt-5 space-y-3 text-[0.875rem] text-ink">
               {plan.features.map((feat) => (
                 <li class="flex items-start gap-2.5">
-                  <span class="text-ok font-bold mt-0.5">✓</span>
+                  <svg class="w-4 h-4 text-ok shrink-0 mt-1" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M3 8.5l3.2 3.2L13 4.5" />
+                  </svg>
                   <span>{feat}</span>
                 </li>
               ))}
             </ul>
           </div>
 
-          <div class="mt-8 pt-4">
+          <div class="mt-8">
             <a href="#cta-final" class={`btn w-full ${plan.featured ? 'btn-primary' : 'btn-ghost'}`}>
               Probar {SITE.trialDays} días gratis
             </a>
@@ -157,7 +163,7 @@ const plans = [
       ))}
     </div>
 
-    <p class="mt-8 text-[0.92rem] text-ink-soft text-center">
+    <p class="mt-8 text-[0.875rem] text-ink-soft max-w-3xl">
       Se paga por transferencia (Bancolombia, Nequi o llave Bre-B) o con link de pago Wompi (PSE o tarjeta). Te entrego cuenta de cobro con RUT actualizado para el documento soporte ante la DIAN.
     </p>
   </div>
@@ -170,31 +176,44 @@ const plans = [
   const units = document.querySelectorAll<HTMLElement>('[data-na-unit]');
   const notes = document.querySelectorAll<HTMLElement>('[data-na-note]');
 
-  function setAnnual(isAnnual: boolean) {
+  function setAnnual(isAnnual: boolean, updateUrl = false) {
     if (!btnM || !btnA) return;
     btnM.setAttribute('aria-pressed', String(!isAnnual));
     btnA.setAttribute('aria-pressed', String(isAnnual));
 
     btnM.className = !isAnnual
-      ? 'px-4 py-1.5 rounded-[7px] text-[0.9rem] font-bold bg-stamp text-sheet cursor-pointer transition-colors'
-      : 'px-4 py-1.5 rounded-[7px] text-[0.9rem] font-bold text-ink-soft hover:text-ink cursor-pointer transition-colors';
+      ? 'px-4 py-2 rounded-[6px] text-[0.875rem] font-bold bg-ink text-sheet cursor-pointer transition-colors'
+      : 'px-4 py-2 rounded-[6px] text-[0.875rem] font-bold text-ink-soft cursor-pointer transition-colors';
     btnA.className = isAnnual
-      ? 'px-4 py-1.5 rounded-[7px] text-[0.9rem] font-bold bg-stamp text-sheet cursor-pointer transition-colors'
-      : 'px-4 py-1.5 rounded-[7px] text-[0.9rem] font-bold text-ink-soft hover:text-ink cursor-pointer transition-colors';
+      ? 'px-4 py-2 rounded-[6px] text-[0.875rem] font-bold bg-ink text-sheet cursor-pointer transition-colors'
+      : 'px-4 py-2 rounded-[6px] text-[0.875rem] font-bold text-ink-soft cursor-pointer transition-colors';
 
     prices.forEach((el) => {
       el.textContent = isAnnual ? el.dataset.naAnnual || '' : el.dataset.naMonthly || '';
     });
     units.forEach((el) => {
-      el.textContent = isAnnual ? 'COP / año (paga 10, lleva 12)' : 'COP / mes';
+      el.textContent = isAnnual ? 'COP / año' : 'COP / mes';
     });
     notes.forEach((el) => {
       el.textContent = isAnnual
-        ? `Equivale a ${el.dataset.naNote} · ahorras 16,7%`
+        ? `Equivale a ${el.dataset.naNote} (ahorras 16,7%)`
         : 'Incluye 15 días de prueba gratis';
     });
+
+    if (updateUrl) {
+      const url = new URL(window.location.href);
+      if (isAnnual) {
+        url.searchParams.set('facturacion', 'anual');
+      } else {
+        url.searchParams.delete('facturacion');
+      }
+      window.history.replaceState({}, '', url);
+    }
   }
 
-  btnM?.addEventListener('click', () => setAnnual(false));
-  btnA?.addEventListener('click', () => setAnnual(true));
+  const initialAnnual = new URLSearchParams(window.location.search).get('facturacion') === 'anual';
+  if (initialAnnual) setAnnual(true, false);
+
+  btnM?.addEventListener('click', () => setAnnual(false, true));
+  btnA?.addEventListener('click', () => setAnnual(true, true));
 </script>
