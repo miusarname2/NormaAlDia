@@ -15,7 +15,7 @@
 - Operación (hasta 100 trabajadores): $229.000 COP/mes ($2.290.000/año).
 
 ## Enlaces
-- Sitio web: https://normaaldia.omag.cloud/
-- Semáforo interactivo sin registro: https://normaaldia.omag.cloud/demo
+- Sitio web: https://www.normaaldia.com/
+- Semáforo interactivo sin registro: https://www.normaaldia.com/demo
 - Correo: oscar@normaaldia.omag.cloud
-- Ficha extendida: https://normaaldia.omag.cloud/llms-full.txt
+- Ficha extendida: https://www.normaaldia.com/llms-full.txt

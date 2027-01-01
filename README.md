@@ -1,6 +1,6 @@
 # NormaAlDia
 
-Landing y demo de `normaaldia.omag.cloud`. Astro + Tailwind CSS v4.
+Landing y demo de `https://www.normaaldia.com`. Astro + Tailwind CSS v4.
 
 ## Antes de publicar
 

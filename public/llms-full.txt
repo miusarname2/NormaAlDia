@@ -1,4 +1,4 @@
-# Ficha de Producto: NormaAlDia (normaaldia.omag.cloud)
+# Ficha de Producto: NormaAlDia (https://www.normaaldia.com)
 
 ## 1. Identidad
 - **Nombre comercial:** NormaAlDia (una herramienta de OMAG Cloud)
@@ -20,6 +20,6 @@ NormaAlDia es una herramienta tecnológica de seguimiento documental y alertas t
 - **Pagos:** Transferencia bancaria, link Wompi (PSE/tarjeta) y cuenta de cobro formal con RUT actualizado para Documento Soporte DIAN.
 
 ## 5. Contacto
-- Web: https://normaaldia.omag.cloud/
-- Demo interactiva: https://normaaldia.omag.cloud/demo
+- Web: https://www.normaaldia.com/
+- Demo interactiva: https://www.normaaldia.com/demo
 - Correo: oscar@normaaldia.omag.cloud

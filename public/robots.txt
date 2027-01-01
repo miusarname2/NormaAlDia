@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://normaaldia.omag.cloud/sitemap.xml
+Sitemap: https://www.normaaldia.com/sitemap.xml

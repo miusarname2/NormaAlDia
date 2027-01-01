@@ -4,7 +4,7 @@ import tailwindcss from '@tailwindcss/vite';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://normaaldia.omag.cloud',
+  site: 'https://www.normaaldia.com',
   vite: {
     plugins: [tailwindcss()],
   },
