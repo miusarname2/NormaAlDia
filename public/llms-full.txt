@@ -22,4 +22,4 @@ NormaAlDia es una herramienta tecnológica de seguimiento documental y alertas t
 ## 5. Contacto
 - Web: https://www.normaaldia.com/
 - Demo interactiva: https://www.normaaldia.com/demo
-- Correo: oscar@normaaldia.omag.cloud
+- Correo: oscar@normaaldia.com

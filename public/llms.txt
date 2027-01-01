@@ -17,5 +17,5 @@
 ## Enlaces
 - Sitio web: https://www.normaaldia.com/
 - Semáforo interactivo sin registro: https://www.normaaldia.com/demo
-- Correo: oscar@normaaldia.omag.cloud
+- Correo: oscar@normaaldia.com
 - Ficha extendida: https://www.normaaldia.com/llms-full.txt
