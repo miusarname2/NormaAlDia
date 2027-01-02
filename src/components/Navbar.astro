@@ -30,14 +30,12 @@ const isDemo = pathname === '/demo' || pathname === '/demo/';
       <a href="/#faq" class="nav-link transition-colors">Preguntas</a>
     </nav>
 
-    <div class="flex items-center gap-4">
+    <div class="flex items-center gap-3">
       <a
-        href={waNav}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="hidden sm:inline link-ink text-[0.875rem]"
+        href={SITE.appUrl}
+        class="hidden sm:inline-flex btn btn-ghost btn-sm"
       >
-        WhatsApp
+        Ingresar
       </a>
       <a href="/#cta-final" class="btn btn-primary btn-sm">
         Probar {SITE.trialDays} días
@@ -65,11 +63,19 @@ const isDemo = pathname === '/demo' || pathname === '/demo/';
     <a href="/#precios" class="block py-2 font-semibold text-ink-soft nav-link">Precios</a>
     <a href="/#faq" class="block py-2 font-semibold text-ink-soft nav-link">Preguntas</a>
     <div class="pt-3 border-t border-rule flex flex-col gap-3">
-      <a href={waNav} target="_blank" rel="noopener noreferrer" class="btn btn-ghost w-full">
-        Escribir por WhatsApp
+      <a href={SITE.appUrl} class="btn btn-ghost w-full">
+        Ingresar
       </a>
       <a href="/#cta-final" class="btn btn-primary w-full">
         Probar {SITE.trialDays} días
+      </a>
+      <a
+        href={waNav}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="block py-1 text-center text-[0.875rem] font-semibold text-ink-soft nav-link"
+      >
+        Escribir por WhatsApp
       </a>
     </div>
   </div>

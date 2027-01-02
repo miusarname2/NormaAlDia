@@ -5,6 +5,7 @@ export const SITE = {
   owner: 'OMAG Cloud',
   city: 'Bucaramanga, Colombia',
   siteUrl: 'https://www.normaaldia.com',
+  appUrl: 'https://app.normaaldia.com',
   email: 'oscar@normaaldia.com',
 
   whatsappNumber: '573028439871',
